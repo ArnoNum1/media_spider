@@ -1,0 +1,7 @@
+{
+  "name": "京东",
+  "id": "jd",
+  "login_url": "https://passport.jd.com/login",
+  "login_check_selector": ".nickname",
+  "cookie_path": "data/cookies/jd.json"
+}

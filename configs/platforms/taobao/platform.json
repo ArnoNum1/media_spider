@@ -1,0 +1,7 @@
+{
+  "name": "淘宝",
+  "id": "taobao",
+  "login_url": "https://login.taobao.com",
+  "login_check_selector": ".site-nav-user",
+  "cookie_path": "data/cookies/taobao.json"
+}

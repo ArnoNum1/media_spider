@@ -1,0 +1,29 @@
+{
+  "defaults": {
+    "delay": {
+      "min": 2,
+      "max": 5,
+      "strategy": "random"
+    },
+    "retry": {
+      "count": 3,
+      "interval": 5,
+      "backoff": "linear"
+    },
+    "timeout": 10000,
+    "on_error": "skip"
+  },
+  "anti_detect": {
+    "randomize_ua": true,
+    "ua_list": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    ]
+  },
+  "browser": {
+    "headless": false,
+    "viewport": {"width": 1920, "height": 1080},
+    "user_data_dir": "data/browser_data"
+  }
+}

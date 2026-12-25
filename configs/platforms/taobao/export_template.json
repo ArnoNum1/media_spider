@@ -1,0 +1,15 @@
+{
+  "sheets": [
+    {
+      "name": "淘宝评论",
+      "columns": [
+        {"field": "title", "title": "商品标题"},
+        {"field": "content", "title": "评论内容"},
+        {"field": "user_name", "title": "用户昵称"},
+        {"field": "post_time", "title": "评论时间"},
+        {"field": "like_count", "title": "点赞数"},
+        {"field": "sku_info", "title": "规格信息"}
+      ]
+    }
+  ]
+}

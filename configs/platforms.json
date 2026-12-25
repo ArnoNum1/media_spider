@@ -1,0 +1,19 @@
+{
+  "platforms": [
+    {
+      "name": "京东",
+      "login_url": "https://passport.jd.com/login",
+      "description": "京东商城"
+    },
+    {
+      "name": "淘宝",
+      "login_url": "https://login.taobao.com",
+      "description": "淘宝天猫"
+    },
+    {
+      "name": "小红书",
+      "login_url": "https://www.xiaohongshu.com/login",
+      "description": "小红书"
+    }
+  ]
+}

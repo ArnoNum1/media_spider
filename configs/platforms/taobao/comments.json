@@ -1,0 +1,100 @@
+{
+  "page": "comments",
+  "url_template": "https://item.taobao.com/item.htm?id={item_id}",
+  "steps": [
+    {
+      "id": "step_1",
+      "name": "打开商品页面",
+      "action": "goto",
+      "params": {"url": "{url}"},
+      "delay": {"min": 2, "max": 4},
+      "timeout": 15000,
+      "on_error": "abort"
+    },
+    {
+      "id": "step_2",
+      "name": "等待商品标题加载",
+      "action": "wait_for",
+      "params": {"selector": ".tb-detail-hd h1"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_3",
+      "name": "提取商品信息",
+      "action": "extract",
+      "params": {
+        "fields": {
+          "title": {"selector": ".tb-detail-hd h1", "type": "text"},
+          "price": {"selector": ".tb-rmb-num", "type": "text"},
+          "comment_count": {"selector": ".tm-ind-reviewCount .tm-count", "type": "text"}
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_4",
+      "name": "点击累计评价标签",
+      "action": "click",
+      "params": {"selector": ".J_TabBarBox li:nth-child(2)"},
+      "delay": {"min": 1, "max": 3},
+      "on_error": "skip"
+    },
+    {
+      "id": "step_5",
+      "name": "等待评论列表加载",
+      "action": "wait_for",
+      "params": {"selector": ".rate-grid"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_6",
+      "name": "智能滚动加载全部评论",
+      "action": "smart_scroll",
+      "params": {
+        "container": ".rate-grid",
+        "max_attempts": 50,
+        "end_indicator": "此用户没有填写评价"
+      },
+      "timeout": 300000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_7",
+      "name": "提取评论数据",
+      "action": "extract",
+      "params": {
+        "list_selector": ".rate-grid .rate-item",
+        "fields": {
+          "content": {"selector": ".rate-content", "type": "text"},
+          "user_name": {"selector": ".rate-user-name", "type": "text"},
+          "user_avatar": {"selector": ".rate-user-pic img", "type": "attribute", "attr": "src"},
+          "post_time": {"selector": ".rate-time", "type": "text"},
+          "like_count": {"selector": ".rate-like span", "type": "text"},
+          "sku_info": {"selector": ".rate-sku", "type": "text"}
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_8",
+      "name": "保存评论到Excel",
+      "action": "save",
+      "params": {
+        "target": "excel",
+        "mode": "append_row",
+        "sheet": "淘宝评论",
+        "fields": {
+          "商品标题": "{title}",
+          "评论内容": "{content}",
+          "用户昵称": "{user_name}",
+          "评论时间": "{post_time}",
+          "点赞数": "{like_count}",
+          "规格信息": "{sku_info}"
+        }
+      },
+      "on_error": "skip"
+    }
+  ]
+}

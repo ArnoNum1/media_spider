@@ -1,0 +1,111 @@
+{
+  "page": "comments",
+  "url_template": "https://www.xiaohongshu.com/explore/{note_id}",
+  "steps": [
+    {
+      "id": "step_1",
+      "name": "打开笔记页面",
+      "action": "goto",
+      "params": {"url": "{url}"},
+      "delay": {"min": 2, "max": 4},
+      "timeout": 15000,
+      "on_error": "abort"
+    },
+    {
+      "id": "step_2",
+      "name": "等待笔记标题加载",
+      "action": "wait_for",
+      "params": {"selector": ".note-title"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_3",
+      "name": "提取笔记信息",
+      "action": "extract",
+      "params": {
+        "fields": {
+          "title": {"selector": ".note-title", "type": "text"},
+          "author": {"selector": ".author-name", "type": "text"},
+          "like_count": {"selector": ".like-count", "type": "text"},
+          "collect_count": {"selector": ".collect-count", "type": "text"},
+          "comment_count": {"selector": ".comment-count", "type": "text"}
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_4",
+      "name": "滚动到评论区",
+      "action": "scroll",
+      "params": {"direction": "down", "distance": 500},
+      "delay": {"min": 1, "max": 2},
+      "on_error": "skip"
+    },
+    {
+      "id": "step_5",
+      "name": "等待评论列表加载",
+      "action": "wait_for",
+      "params": {"selector": ".comment-list"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_6",
+      "name": "智能滚动加载全部评论",
+      "action": "smart_scroll",
+      "params": {
+        "container": ".comment-list",
+        "max_attempts": 50,
+        "end_indicator": "没有更多评论"
+      },
+      "timeout": 300000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_7",
+      "name": "提取评论数据",
+      "action": "extract",
+      "params": {
+        "list_selector": ".comment-item",
+        "fields": {
+          "content": {"selector": ".comment-content", "type": "text"},
+          "user_name": {"selector": ".comment-user-name", "type": "text"},
+          "user_avatar": {"selector": ".comment-user-avatar img", "type": "attribute", "attr": "src"},
+          "post_time": {"selector": ".comment-time", "type": "text"},
+          "like_count": {"selector": ".comment-like-count", "type": "text"},
+          "ip_location": {"selector": ".comment-ip", "type": "text"}
+        },
+        "replies": {
+          "list_selector": ".reply-item",
+          "fields": {
+            "content": {"selector": ".reply-content", "type": "text"},
+            "user_name": {"selector": ".reply-user-name", "type": "text"},
+            "post_time": {"selector": ".reply-time", "type": "text"}
+          }
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_8",
+      "name": "保存评论到Excel",
+      "action": "save",
+      "params": {
+        "target": "excel",
+        "mode": "append_row",
+        "sheet": "小红书评论",
+        "fields": {
+          "笔记标题": "{title}",
+          "作者": "{author}",
+          "评论内容": "{content}",
+          "用户昵称": "{user_name}",
+          "评论时间": "{post_time}",
+          "点赞数": "{like_count}",
+          "IP属地": "{ip_location}"
+        }
+      },
+      "on_error": "skip"
+    }
+  ]
+}

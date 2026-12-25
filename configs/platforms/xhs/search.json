@@ -1,0 +1,68 @@
+{
+  "page": "search",
+  "url_template": "https://www.xiaohongshu.com/search_result?keyword={keyword}",
+  "steps": [
+    {
+      "id": "step_1",
+      "name": "打开搜索页面",
+      "action": "goto",
+      "params": {"url": "{url}"},
+      "delay": {"min": 2, "max": 4},
+      "timeout": 15000,
+      "on_error": "abort"
+    },
+    {
+      "id": "step_2",
+      "name": "等待搜索结果加载",
+      "action": "wait_for",
+      "params": {"selector": ".note-item"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_3",
+      "name": "智能滚动加载更多笔记",
+      "action": "smart_scroll",
+      "params": {
+        "container": ".search-result-container",
+        "max_attempts": 20
+      },
+      "timeout": 120000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_4",
+      "name": "提取笔记列表",
+      "action": "extract",
+      "params": {
+        "list_selector": ".note-item",
+        "fields": {
+          "note_id": {"selector": ".note-item", "type": "attribute", "attr": "data-note-id"},
+          "title": {"selector": ".note-title", "type": "text"},
+          "author": {"selector": ".author-name", "type": "text"},
+          "like_count": {"selector": ".like-count", "type": "text"},
+          "detail_url": {"selector": ".note-item a", "type": "attribute", "attr": "href"}
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_5",
+      "name": "保存笔记列表到Excel",
+      "action": "save",
+      "params": {
+        "target": "excel",
+        "mode": "append_row",
+        "sheet": "小红书笔记",
+        "fields": {
+          "笔记ID": "{note_id}",
+          "标题": "{title}",
+          "作者": "{author}",
+          "点赞数": "{like_count}",
+          "详情链接": "{detail_url}"
+        }
+      },
+      "on_error": "skip"
+    }
+  ]
+}

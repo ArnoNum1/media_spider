@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+*.spec
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.log
+
+# Runtime data (portable directories)
+data/
+logs/
+exports/
+profiles/
+chrome/
+
+# Build / release outputs
+release/
+
+# Local / private data (user snapshots, logs, assistant workspace)
+reference/
+.minimax/
+/0
+*.db
+*.xlsx
+*.jsonl
+
+# Internal development documents (kept locally, never published)
+AGENTS.md
+docs/
+backend/app/plugins/legacy/README.md
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

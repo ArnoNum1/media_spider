@@ -1,0 +1,114 @@
+{
+  "page": "comments",
+  "url_template": "https://item.jd.com/{item_id}.html",
+  "steps": [
+    {
+      "id": "step_1",
+      "name": "打开商品页面",
+      "action": "goto",
+      "params": {"url": "{url}"},
+      "delay": {"min": 2, "max": 4},
+      "timeout": 15000,
+      "on_error": "abort"
+    },
+    {
+      "id": "step_2",
+      "name": "等待商品标题加载",
+      "action": "wait_for",
+      "params": {"selector": ".sku-name"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_3",
+      "name": "提取商品信息",
+      "action": "extract",
+      "params": {
+        "fields": {
+          "title": {"selector": ".sku-name", "type": "text"},
+          "price": {"selector": ".p-price .price", "type": "text"},
+          "comment_count": {"selector": ".comment-count", "type": "text"}
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_4",
+      "name": "点击商品评价标签",
+      "action": "click",
+      "params": {"selector": "#detail .tab-con li:nth-child(2)"},
+      "delay": {"min": 1, "max": 3},
+      "on_error": "skip"
+    },
+    {
+      "id": "step_5",
+      "name": "等待评论列表加载",
+      "action": "wait_for",
+      "params": {"selector": ".comment-list"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_6",
+      "name": "智能滚动加载全部评论",
+      "action": "smart_scroll",
+      "params": {
+        "container": ".comment-list",
+        "max_attempts": 50,
+        "end_indicator": "没有更多评论"
+      },
+      "timeout": 300000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_7",
+      "name": "提取评论数据",
+      "action": "extract",
+      "params": {
+        "list_selector": ".comment-item",
+        "fields": {
+          "content": {"selector": ".comment-con", "type": "text"},
+          "user_name": {"selector": ".user-name", "type": "text"},
+          "user_avatar": {"selector": ".user-icon img", "type": "attribute", "attr": "src"},
+          "user_level": {"selector": ".user-level", "type": "text"},
+          "post_time": {"selector": ".comment-time", "type": "text"},
+          "like_count": {"selector": ".agree-btn span", "type": "text"},
+          "reply_count": {"selector": ".reply-btn span", "type": "text"},
+          "tags": {"selector": ".tag-list span", "type": "text_list"},
+          "append_content": {"selector": ".append-con", "type": "text"}
+        },
+        "replies": {
+          "list_selector": ".reply-item",
+          "fields": {
+            "content": {"selector": ".reply-con", "type": "text"},
+            "user_name": {"selector": ".reply-user", "type": "text"},
+            "post_time": {"selector": ".reply-time", "type": "text"},
+            "like_count": {"selector": ".reply-agree span", "type": "text"}
+          }
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_8",
+      "name": "保存评论到Excel",
+      "action": "save",
+      "params": {
+        "target": "excel",
+        "mode": "append_row",
+        "sheet": "京东评论",
+        "fields": {
+          "商品标题": "{title}",
+          "评论内容": "{content}",
+          "用户昵称": "{user_name}",
+          "用户等级": "{user_level}",
+          "评论时间": "{post_time}",
+          "点赞数": "{like_count}",
+          "回复数": "{reply_count}",
+          "追评内容": "{append_content}"
+        }
+      },
+      "on_error": "skip"
+    }
+  ]
+}

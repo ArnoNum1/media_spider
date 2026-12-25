@@ -1,0 +1,70 @@
+{
+  "page": "search",
+  "url_template": "https://s.taobao.com/search?q={keyword}",
+  "steps": [
+    {
+      "id": "step_1",
+      "name": "打开搜索页面",
+      "action": "goto",
+      "params": {"url": "{url}"},
+      "delay": {"min": 2, "max": 4},
+      "timeout": 15000,
+      "on_error": "abort"
+    },
+    {
+      "id": "step_2",
+      "name": "等待搜索结果加载",
+      "action": "wait_for",
+      "params": {"selector": ".Content--contentInner"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_3",
+      "name": "智能滚动加载更多商品",
+      "action": "smart_scroll",
+      "params": {
+        "container": ".Content--contentInner",
+        "max_attempts": 20
+      },
+      "timeout": 120000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_4",
+      "name": "提取商品列表",
+      "action": "extract",
+      "params": {
+        "list_selector": ".Content--contentInner .Card--doubleCard",
+        "fields": {
+          "item_id": {"selector": ".Card--doubleCard", "type": "attribute", "attr": "data-item-id"},
+          "title": {"selector": ".Title--title", "type": "text"},
+          "price": {"selector": ".Price--priceInt", "type": "text"},
+          "shop_name": {"selector": ".Shop--shopName", "type": "text"},
+          "sales": {"selector": ".Deal--deal", "type": "text"},
+          "detail_url": {"selector": ".Card--doubleCard", "type": "attribute", "attr": "href"}
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_5",
+      "name": "保存商品列表到Excel",
+      "action": "save",
+      "params": {
+        "target": "excel",
+        "mode": "append_row",
+        "sheet": "淘宝商品",
+        "fields": {
+          "商品ID": "{item_id}",
+          "商品标题": "{title}",
+          "价格": "{price}",
+          "店铺名称": "{shop_name}",
+          "销量": "{sales}",
+          "详情链接": "{detail_url}"
+        }
+      },
+      "on_error": "skip"
+    }
+  ]
+}

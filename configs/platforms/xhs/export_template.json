@@ -1,0 +1,16 @@
+{
+  "sheets": [
+    {
+      "name": "小红书评论",
+      "columns": [
+        {"field": "title", "title": "笔记标题"},
+        {"field": "author", "title": "作者"},
+        {"field": "content", "title": "评论内容"},
+        {"field": "user_name", "title": "用户昵称"},
+        {"field": "post_time", "title": "评论时间"},
+        {"field": "like_count", "title": "点赞数"},
+        {"field": "ip_location", "title": "IP属地"}
+      ]
+    }
+  ]
+}

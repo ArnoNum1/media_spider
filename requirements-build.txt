@@ -1,0 +1,2 @@
+# Optional build-time dependencies for scripts/build_release.py (not needed at runtime)
+pyinstaller>=6.0.0,<7.0.0

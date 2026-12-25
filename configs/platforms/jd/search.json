@@ -1,0 +1,70 @@
+{
+  "page": "search",
+  "url_template": "https://search.jd.com/Search?keyword={keyword}",
+  "steps": [
+    {
+      "id": "step_1",
+      "name": "打开搜索页面",
+      "action": "goto",
+      "params": {"url": "{url}"},
+      "delay": {"min": 2, "max": 4},
+      "timeout": 15000,
+      "on_error": "abort"
+    },
+    {
+      "id": "step_2",
+      "name": "等待搜索结果加载",
+      "action": "wait_for",
+      "params": {"selector": ".gl-item"},
+      "timeout": 10000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_3",
+      "name": "智能滚动加载更多商品",
+      "action": "smart_scroll",
+      "params": {
+        "container": ".gl-warp",
+        "max_attempts": 20
+      },
+      "timeout": 120000,
+      "on_error": "skip"
+    },
+    {
+      "id": "step_4",
+      "name": "提取商品列表",
+      "action": "extract",
+      "params": {
+        "list_selector": ".gl-item",
+        "fields": {
+          "item_id": {"selector": ".gl-item", "type": "attribute", "attr": "data-sku"},
+          "title": {"selector": ".p-name em", "type": "text"},
+          "price": {"selector": ".p-price strong i", "type": "text"},
+          "shop_name": {"selector": ".p-shop a", "type": "text"},
+          "comment_count": {"selector": ".p-commit a", "type": "text"},
+          "detail_url": {"selector": ".p-name a", "type": "attribute", "attr": "href"}
+        }
+      },
+      "on_error": "skip"
+    },
+    {
+      "id": "step_5",
+      "name": "保存商品列表到Excel",
+      "action": "save",
+      "params": {
+        "target": "excel",
+        "mode": "append_row",
+        "sheet": "京东商品",
+        "fields": {
+          "商品ID": "{item_id}",
+          "商品标题": "{title}",
+          "价格": "{price}",
+          "店铺名称": "{shop_name}",
+          "评论数": "{comment_count}",
+          "详情链接": "{detail_url}"
+        }
+      },
+      "on_error": "skip"
+    }
+  ]
+}

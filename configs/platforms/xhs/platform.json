@@ -1,0 +1,7 @@
+{
+  "name": "小红书",
+  "id": "xhs",
+  "login_url": "https://www.xiaohongshu.com/login",
+  "login_check_selector": ".user-info",
+  "cookie_path": "data/cookies/xhs.json"
+}
